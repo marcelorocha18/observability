@@ -17,6 +17,8 @@ setup.template.pattern: "docker-logs-*"
 
 output.elasticsearch:
   hosts: ["http://elasticsearch:9200"]
+  username: "elastic"
+  password: "${ELASTIC_PASSWORD}" # usa la variable de entorno
   index: "docker-logs-%{+yyyy.MM.dd}"
 
 setup.kibana:
